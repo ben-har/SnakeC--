@@ -1,0 +1,108 @@
+#include <iostream>
+#include <conio.h>
+
+using namespace std;
+
+char grid[20][20];
+int ScoreLocate[30];
+int x, y,score,turn;
+char LastInput;
+
+void Setup()
+{
+	for (int h = 0; h < 20; h++)
+	{
+		for (int w = 0; w < 20; w++)
+		{
+			if(h == 0 || h == 19 || w == 0 || w == 19)
+			{
+				grid[h][w] = '#';
+			}
+			else
+			{
+				grid[h][w] = ' ';
+			}
+		}
+	}
+
+	x = 10;
+	y = 10;
+
+	grid[y][x] = 'O';
+
+	for (int h = 0; h < 20; h++)
+	{
+		for (int w = 0; w < 20; w++)
+		{
+			cout << grid[h][w];
+		}
+		cout << endl;
+	}
+
+}
+void Draw()
+{
+	
+	for (int h = 0; h < 20; h++)
+	{
+		for (int w = 0; w < 20; w++)
+		{
+			cout << grid[h][w];
+		}
+		cout << endl;
+	}
+
+	
+
+}
+void GameClock()
+{
+	for(int i = 0; i < 400000000; i++)
+	{
+		//Do nothing
+	}
+	std::cout << "\x1B[2J\x1B[H";
+
+}
+void GameLogic()
+{
+	//spawning apples 
+	//moving the snake via input
+	//ending the game based of array conflicts
+	char input = _getch();
+	grid[y][x] = ' ';
+	switch(input)
+	{
+		case 'w':
+			y--;
+		break;
+		case 's':
+			y++;
+		break;
+		case 'a':
+			x--;
+			break;
+		case 'd':
+			x++;
+			break;
+	}
+	if (grid[y][x] == '#')
+	{
+		cout << "Game Over" << endl;
+		exit(0);
+	}
+	grid[y][x] = 'O';
+	
+}
+int main()
+{
+	Setup();
+	while(true)
+	{
+		GameClock();
+		GameLogic();
+		Draw();
+	}
+	
+	return 0;
+}
